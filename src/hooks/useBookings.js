@@ -1,38 +1,42 @@
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "conste-event-bookings";
-
-function loadBookings() {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch (error) {
-    console.error(error);
-    return {};
-  }
-}
+import { createReservation, getConfirmedReservations } from "../services/api";
 
 export function useBookings() {
-  const [bookings, setBookings] = useState(() => loadBookings());
+  const [confirmedReservations, setConfirmedReservations] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-  }, [bookings]);
+    refreshBookings().catch((error) => {
+      console.error(error);
+    });
+  }, []);
 
-  function addBooking(booking) {
-    setBookings((current) => ({
-      ...current,
-      [booking.dateKey]: booking,
-    }));
+  const bookings = confirmedReservations.reduce((accumulator, reservation) => {
+    accumulator[reservation.dateKey] = reservation;
+    return accumulator;
+  }, {});
+
+  async function refreshBookings() {
+    setIsLoading(true);
+
+    try {
+      const reservations = await getConfirmedReservations();
+      setConfirmedReservations(reservations);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
-  function clearBookings() {
-    setBookings({});
+  async function addBooking(booking) {
+    return createReservation(booking);
   }
 
   return {
     bookings,
     addBooking,
-    clearBookings,
+    confirmedReservations,
+    isLoading,
+    refreshBookings,
   };
 }

@@ -11,7 +11,9 @@ export default function CalendarPanel({
   const { daysInMonth, startWeekday } = getMonthMeta(selectedYear, selectedMonth);
   const monthLabel = `${MONTH_NAMES[selectedMonth]} de ${selectedYear}`;
   const monthKeyPrefix = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}`;
-  const monthBookings = Object.values(bookings).filter((booking) => booking.dateKey.startsWith(monthKeyPrefix));
+  const monthBookings = Object.values(bookings).filter((booking) =>
+    String(booking?.dateKey || "").startsWith(monthKeyPrefix)
+  );
 
   return (
     <section className="calendar-panel">

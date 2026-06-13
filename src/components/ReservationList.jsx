@@ -1,24 +1,25 @@
 import { formatDateLong } from "../utils/date";
 
-export default function ReservationList({ bookings, onClear }) {
+export default function ReservationList({ bookings, isLoading }) {
   const sortedBookings = Object.values(bookings).sort((left, right) => left.dateKey.localeCompare(right.dateKey));
 
   return (
     <section className="reservations-panel">
       <div className="panel-heading">
         <div>
-          <p className="calendar-kicker">Reservas registradas</p>
-          <h2>Solicitações salvas neste navegador</h2>
+          <p className="calendar-kicker">Datas confirmadas</p>
+          <h2>Reservas já confirmadas no sistema</h2>
         </div>
-        <button type="button" className="secondary-button" onClick={onClear}>
-          Limpar demonstrador
-        </button>
       </div>
 
       <div className="reservation-list">
-        {!sortedBookings.length ? (
+        {isLoading ? (
           <div className="empty-state">
-            <p>Nenhuma reserva foi feita ainda neste demonstrador.</p>
+            <p>Carregando reservas confirmadas...</p>
+          </div>
+        ) : !sortedBookings.length ? (
+          <div className="empty-state">
+            <p>Nenhuma reserva confirmada foi encontrada.</p>
           </div>
         ) : (
           sortedBookings.map((booking) => (
@@ -30,7 +31,7 @@ export default function ReservationList({ bookings, onClear }) {
                 <strong>Cliente:</strong> {booking.name}
               </p>
               <p>
-                <strong>Contato:</strong> {booking.phone} • {booking.email}
+                <strong>Contato:</strong> {booking.phone || "Não informado"} • {booking.email}
               </p>
               <p>
                 <strong>Quantidade de pessoas:</strong> {booking.guests}

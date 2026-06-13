@@ -44,6 +44,26 @@ select {
   padding: 32px 0 48px;
 }
 
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.topbar-brand {
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.topbar-link {
+  text-decoration: none;
+}
+
 .hero,
 .calendar-panel,
 .reservations-panel,
@@ -393,6 +413,77 @@ h1 {
   box-shadow: var(--shadow);
 }
 
+.admin-form {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.admin-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.admin-error {
+  margin: 0;
+  color: #9b2f2f;
+  font-weight: 600;
+}
+
+.admin-reservation-item {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge--pending {
+  background: rgba(179, 130, 42, 0.14);
+  color: #946618;
+}
+
+.status-badge--confirmed {
+  background: rgba(35, 121, 92, 0.14);
+  color: var(--success);
+}
+
+.status-badge--rejected {
+  background: rgba(155, 47, 47, 0.12);
+  color: #9b2f2f;
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -409,6 +500,12 @@ h1 {
   .page-shell {
     width: min(100% - 20px, 100%);
     padding-top: 20px;
+  }
+
+  .topbar,
+  .admin-reservation-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .hero,

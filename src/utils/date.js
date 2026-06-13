@@ -6,12 +6,42 @@ export function toDateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
+export function normalizeDateKey(value) {
+  if (!value) {
+    return "";
+  }
+
+  if (value instanceof Date) {
+    return toDateKey(value);
+  }
+
+  const stringValue = String(value);
+  const isoMatch = stringValue.match(/^(\d{4}-\d{2}-\d{2})/);
+
+  if (isoMatch) {
+    return isoMatch[1];
+  }
+
+  const parsed = new Date(stringValue);
+
+  if (!Number.isNaN(parsed.getTime())) {
+    return toDateKey(parsed);
+  }
+
+  return stringValue;
+}
+
 export function getTodayDateKey() {
   return toDateKey(new Date());
 }
 
 export function formatDateLong(dateKey) {
-  const [year, month, day] = dateKey.split("-").map(Number);
+  const normalizedDateKey = normalizeDateKey(dateKey);
+  const [year, month, day] = normalizedDateKey.split("-").map(Number);
+
+  if (!year || !month || !day) {
+    return String(dateKey || "");
+  }
 
   return new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
@@ -21,7 +51,7 @@ export function formatDateLong(dateKey) {
 }
 
 export function isPastDateKey(dateKey, todayDateKey) {
-  return dateKey < todayDateKey;
+  return normalizeDateKey(dateKey) < normalizeDateKey(todayDateKey);
 }
 
 export function getMonthMeta(selectedYear, selectedMonth) {
