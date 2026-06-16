@@ -5,7 +5,6 @@ import BookingDialog from "../components/BookingDialog";
 import CalendarControls from "../components/CalendarControls";
 import CalendarPanel from "../components/CalendarPanel";
 import Hero from "../components/Hero";
-import ReservationList from "../components/ReservationList";
 import Toast from "../components/Toast";
 import { EMPTY_BOOKING_FORM } from "../constants/bookingForm";
 import { getAvailableYears, MAX_YEAR } from "../constants/calendar";
@@ -23,7 +22,7 @@ export default function PublicPage() {
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
   const [selectedDate, setSelectedDate] = useState(null);
   const [formValues, setFormValues] = useState(EMPTY_BOOKING_FORM);
-  const { bookings, addBooking, isLoading } = useBookings();
+  const { bookings, addBooking } = useBookings();
   const { toastMessage, showToast } = useToast();
 
   function openBookingDialog(dateKey) {
@@ -120,8 +119,6 @@ export default function PublicPage() {
             todayDateKey={todayDateKey}
             onDateSelect={openBookingDialog}
           />
-
-          <ReservationList bookings={bookings} isLoading={isLoading} />
         </main>
       </div>
 
