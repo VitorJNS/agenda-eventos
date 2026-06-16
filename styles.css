@@ -484,6 +484,31 @@ h1 {
   color: #9b2f2f;
 }
 
+.admin-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(39, 29, 24, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+
+.admin-dialog {
+  width: min(560px, 100%);
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 52px rgba(58, 38, 25, 0.22);
+}
+
+.admin-dialog-summary {
+  margin-top: 18px;
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;

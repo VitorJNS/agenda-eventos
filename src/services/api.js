@@ -1,6 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
-
 import { normalizeDateKey } from "../utils/date";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 function normalizeReservation(reservation) {
   return {
@@ -24,12 +24,14 @@ function normalizeReservation(reservation) {
 }
 
 async function performFetch(baseUrl, path, options) {
+  const mergedHeaders = {
+    "Content-Type": "application/json",
+    ...(options.headers || {}),
+  };
+
   const response = await fetch(`${baseUrl}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
     ...options,
+    headers: mergedHeaders,
   });
 
   const data = await response.json().catch(() => ({}));

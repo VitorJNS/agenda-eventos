@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import AdminDecisionDialog from "../components/AdminDecisionDialog";
 import { ADMIN_TOKEN_STORAGE_KEY } from "../constants/storage";
 import { getAdminReservations, loginAdmin, updateAdminReservationStatus } from "../services/api";
 import {
@@ -16,6 +17,8 @@ export default function AdminPage() {
   const [reservations, setReservations] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [pendingDecision, setPendingDecision] = useState(null);
+  const [isSubmittingDecision, setIsSubmittingDecision] = useState(false);
 
   useEffect(() => {
     if (!token) {
@@ -58,12 +61,28 @@ export default function AdminPage() {
     }
   }
 
-  async function handleStatusChange(id, status) {
+  function requestStatusChange(reservation, status) {
+    setPendingDecision({
+      reservation,
+      status,
+    });
+  }
+
+  async function handleStatusChange() {
+    if (!pendingDecision) {
+      return;
+    }
+
+    setIsSubmittingDecision(true);
+
     try {
-      await updateAdminReservationStatus(id, status, token);
+      await updateAdminReservationStatus(pendingDecision.reservation.id, pendingDecision.status, token);
       await loadReservations(token);
+      setPendingDecision(null);
     } catch (error) {
       setErrorMessage(error.message);
+    } finally {
+      setIsSubmittingDecision(false);
     }
   }
 
@@ -171,22 +190,24 @@ export default function AdminPage() {
                   <strong>CPF:</strong> {reservation.cpf || "Não informado"}
                 </p>
                 <div className="admin-actions">
-                  <button
-                    type="button"
-                    className="primary-button"
-                    onClick={() => handleStatusChange(reservation.id, "confirmed")}
-                    disabled={reservation.status === "confirmed"}
-                  >
-                    Confirmar
-                  </button>
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={() => handleStatusChange(reservation.id, "rejected")}
-                    disabled={reservation.status === "rejected"}
-                  >
-                    Rejeitar
-                  </button>
+                  {reservation.status === "pending" ? (
+                    <>
+                      <button
+                        type="button"
+                        className="primary-button"
+                        onClick={() => requestStatusChange(reservation, "confirmed")}
+                      >
+                        Confirmar
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={() => requestStatusChange(reservation, "rejected")}
+                      >
+                        Rejeitar
+                      </button>
+                    </>
+                  ) : null}
                   <button
                     type="button"
                     className="secondary-button"
@@ -209,6 +230,14 @@ export default function AdminPage() {
           )}
         </div>
       </section>
+
+      <AdminDecisionDialog
+        decision={pendingDecision?.status || null}
+        reservation={pendingDecision?.reservation || null}
+        onCancel={() => setPendingDecision(null)}
+        onConfirm={handleStatusChange}
+        isSubmitting={isSubmittingDecision}
+      />
     </div>
   );
 }
