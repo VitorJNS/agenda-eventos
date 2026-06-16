@@ -82,7 +82,7 @@ export default function PublicPage() {
 
       notifyBookingRequest(booking);
       showToast(
-        `Solicitação enviada para análise. O WhatsApp de teste (${OWNER_WHATSAPP_DISPLAY}) foi preparado e o email do cliente foi gerado.`
+        `Solicitação enviada para análise. O WhatsApp de teste (${OWNER_WHATSAPP_DISPLAY}) foi preparado e o e-mail de confirmação será enviado ao cliente pelo sistema.`
       );
       closeDialog();
     } catch (error) {

@@ -5,6 +5,7 @@ import {
   dateHasConfirmedReservation,
   listConfirmedReservations,
 } from "../repositories/reservationsRepository.js";
+import { sendReservationRequestEmail } from "../services/emailService.js";
 
 export const publicRoutes = express.Router();
 
@@ -47,6 +48,8 @@ publicRoutes.post("/reservations", async (request, response, next) => {
       guests: Number(guests),
       eventType,
     });
+
+    await sendReservationRequestEmail(reservation);
 
     response.status(201).json({ reservation });
   } catch (error) {
